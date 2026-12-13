@@ -7,40 +7,93 @@
 :root{--g:#08785b;--d:#075541;--gold:#d6ad55;--bg:#f6f8f5;--ink:#17231e;--muted:#6b7771;--line:#e5ebe6}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Arial,sans-serif}
 header{background:linear-gradient(135deg,var(--d),var(--g));color:white;padding:20px max(18px,calc((100% - 1000px)/2)) 28px}
-.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:25px;font-weight:800}.brand span{color:#f2d58d}
-button,input{font:inherit}.lang{border:1px solid #ffffff70;background:#ffffff18;color:white;border-radius:12px;padding:8px 12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-size:25px;font-weight:800}.brand span{color:#f2d58d}
+button,input,select,textarea{font:inherit}.lang{border:1px solid #ffffff70;background:#ffffff18;color:white;border-radius:12px;padding:8px 12px}
 .hero{padding:25px 0 10px}.hero h1{font-size:clamp(25px,5vw,38px);margin:0 0 8px}.hero p{margin:0;color:#e1eee8}
-main{max-width:1000px;margin:auto;padding:18px}.search{display:grid;grid-template-columns:1fr auto;gap:9px;background:white;padding:10px;border:1px solid var(--line);border-radius:17px}
-input{min-width:0;border:1px solid var(--line);border-radius:11px;padding:12px;width:100%}.primary{background:var(--g);color:white;border:0;border-radius:11px;padding:12px 18px;font-weight:700}
-.tabs{display:flex;gap:8px;overflow:auto;padding:17px 0 8px}.tab{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:30px;padding:9px 16px}.tab.active{background:#e2f2eb;border-color:#9bcbb7;color:var(--d);font-weight:700}
+main{max-width:1000px;margin:auto;padding:18px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.search{display:grid;grid-template-columns:1fr auto;gap:9px;background:white;padding:10px;border:1px solid var(--line);border-radius:17px}
+input,select,textarea{min-width:0;border:1px solid var(--line);border-radius:11px;padding:12px;width:100%;background:#fff;color:var(--ink)}textarea{min-height:85px;resize:vertical}
+.primary{background:var(--g);color:white;border:0;border-radius:11px;padding:12px 18px;font-weight:700;cursor:pointer}.secondary{background:white;border:1px solid #b9d5c8;color:var(--d);border-radius:11px;padding:10px 14px;cursor:pointer}
+.tabs{display:flex;gap:8px;overflow:auto;padding:17px 0 8px}.tab{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:30px;padding:9px 16px;cursor:pointer}.tab.active{background:#e2f2eb;border-color:#9bcbb7;color:var(--d);font-weight:700}
 .head{display:flex;justify-content:space-between;align-items:center;margin:14px 0}.head h2{font-size:20px;margin:0}.hint,.meta{color:var(--muted);font-size:13px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px}.tag{display:inline-block;background:#e8f4ee;color:var(--d);border-radius:20px;padding:5px 10px;font-size:12px}.card h3{margin:11px 0 7px;font-size:18px}.meta{line-height:1.8}.price{color:var(--g);font-weight:800;margin:12px 0}.outline{background:white;border:1px solid #b9d5c8;color:var(--d);border-radius:10px;padding:9px 13px}
-.empty{display:none;color:var(--muted);padding:25px;text-align:center;background:white;border:1px dashed var(--line);border-radius:14px}footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 15px}
-@media(max-width:520px){.search{grid-template-columns:1fr}.hero{padding-top:20px}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px}.tag{display:inline-block;background:#e8f4ee;color:var(--d);border-radius:20px;padding:5px 10px;font-size:12px}.card h3{margin:11px 0 7px;font-size:18px}.meta{line-height:1.8}.price{color:var(--g);font-weight:800;margin:12px 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.status{font-size:13px;color:var(--muted);margin:8px 0}.hidden{display:none!important}.empty{display:none;color:var(--muted);padding:25px;text-align:center;background:white;border:1px dashed var(--line);border-radius:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 15px}
+@media(max-width:520px){.search{grid-template-columns:1fr}.hero{padding-top:20px}.grid2{grid-template-columns:1fr}}
 </style></head>
 <body>
-<header><div class="top"><div class="brand">شغلني <span>SHOGHLI</span></div><button class="lang" id="lang">Français</button></div>
+<header><div class="top"><div class="brand">شغلني <span>SHOGHLI</span></div><div class="actions"><span id="userLabel"></span><button class="lang" id="langBtn" type="button">Français</button></div></div>
 <div class="hero"><h1 id="headline">فرص العمل والخدمات في مكان واحد</h1><p id="subtitle">ابحث عن عمل، اعرض مهارتك، أو اعثر على شخص يساعدك.</p></div></header>
-<main><div class="search"><input id="q" type="search" placeholder="ابحث عن وظيفة أو خدمة أو مهنة..."><button class="primary" id="search">بحث</button></div>
+<main>
+<section class="panel" id="authPanel">
+<h2 id="authTitle">الدخول أو إنشاء حساب</h2>
+<div class="grid2"><input id="fullName" autocomplete="name" placeholder="الاسم الكامل"><input id="email" type="email" autocomplete="email" placeholder="البريد الإلكتروني"></div>
+<div class="grid2" style="margin-top:10px"><input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور"><select id="accountType"><option value="job_seeker">باحث عن عمل</option><option value="employer">صاحب عمل</option><option value="service_provider">مقدم خدمات</option><option value="both">الكل</option></select></div>
+<div class="actions" style="margin-top:10px"><button class="primary" id="signupBtn" type="button">إنشاء حساب</button><button class="secondary" id="loginBtn" type="button">تسجيل الدخول</button></div>
+<p class="status" id="authStatus">أنشئ حساباً أو سجّل الدخول لنشر إعلان.</p>
+</section>
+<section class="panel hidden" id="publishPanel">
+<div class="head"><h2 id="publishTitle">أضف إعلاناً جديداً</h2><button class="secondary" id="logoutBtn" type="button">خروج</button></div>
+<div class="actions"><button class="tab active" id="publishJob" type="button">نشر وظيفة</button><button class="tab" id="publishService" type="button">نشر خدمة</button></div>
+<form id="publishForm">
+<div class="grid2"><input id="postTitle" required maxlength="120" placeholder="عنوان الإعلان"><input id="category" required maxlength="80" placeholder="التصنيف"></div>
+<textarea id="description" required maxlength="3000" placeholder="اكتب وصفاً واضحاً للإعلان" style="margin-top:10px"></textarea>
+<div class="grid2" style="margin-top:10px"><input id="wilaya" required placeholder="الولاية"><input id="city" placeholder="البلدية"></div>
+<div class="grid2" style="margin-top:10px"><input id="minPrice" type="number" min="0" step="0.01" placeholder="السعر / الراتب من"><input id="maxPrice" type="number" min="0" step="0.01" placeholder="إلى"></div>
+<div id="employmentWrap" style="margin-top:10px"><select id="employment"><option value="full_time">دوام كامل</option><option value="part_time">دوام جزئي</option><option value="temporary">مؤقت</option><option value="daily">يومي</option><option value="internship">تربص</option></select></div>
+<button class="primary" id="publishBtn" type="submit" style="margin-top:12px">نشر الإعلان</button><p class="status" id="publishStatus"></p>
+</form></section>
+<div class="search"><input id="q" type="search" placeholder="ابحث عن وظيفة أو خدمة أو مهنة..."><button class="primary" id="searchBtn" type="button">بحث</button></div>
 <div class="tabs"><button class="tab active" data-kind="all" id="all">الكل</button><button class="tab" data-kind="job" id="jobs">وظائف</button><button class="tab" data-kind="service" id="services">خدمات</button></div>
-<div class="head"><h2 id="latest">أحدث الفرص</h2><span class="hint" id="demo">عرض تجريبي</span></div><section class="cards" id="cards"></section><div class="empty" id="empty">لا توجد نتائج مطابقة. جرّب كلمة أخرى.</div></main>
-<footer id="foot">شغلني — منصة تجمع الباحثين عن العمل وأصحاب الخدمات والزبائن.</footer>
-<script>
-const data=[
-{kind:'job',title:'عامل في محل تجاري',cat:'تجارة',place:'المسيلة',detail:'دوام كامل · خبرة بسيطة مرحب بها',price:'حسب الاتفاق'},
-{kind:'job',title:'مساعد إداري',cat:'إدارة',place:'الجزائر العاصمة',detail:'دوام جزئي · أساسيات الحاسوب',price:'راتب شهري'},
-{kind:'service',title:'كهربائي منازل',cat:'كهرباء',place:'سطيف',detail:'تركيب وصيانة الأعطال المنزلية',price:'ابتداءً من 2,000 دج'},
-{kind:'service',title:'سباك وتصليح تسربات',cat:'سباكة',place:'برج بوعريريج',detail:'خدمة للمنازل والمحلات',price:'حسب نوع العمل'}];
-const words={ar:{h:'فرص العمل والخدمات في مكان واحد',s:'ابحث عن عمل، اعرض مهارتك، أو اعثر على شخص يساعدك.',p:'ابحث عن وظيفة أو خدمة أو مهنة...',b:'بحث',a:'الكل',j:'وظائف',v:'خدمات',l:'أحدث الفرص',d:'عرض تجريبي',e:'لا توجد نتائج مطابقة. جرّب كلمة أخرى.',f:'شغلني — منصة تجمع الباحثين عن العمل وأصحاب الخدمات والزبائن.',job:'وظيفة',service:'خدمة',place:'الموقع',contact:'التفاصيل قريباً',switch:'Français'},fr:{h:'Emploi et services au même endroit',s:'Trouvez un emploi ou proposez vos compétences.',p:'Rechercher un emploi ou un service...',b:'Rechercher',a:'Tout',j:'Emplois',v:'Services',l:'Dernières annonces',d:'Démo',e:'Aucun résultat.',f:'SHOGHLI — Plateforme pour l’emploi et les services.',job:'Emploi',service:'Service',place:'Lieu',contact:'Bientôt disponible',switch:'العربية'}};
-let language='ar',filter='all';
-function draw(){let w=words[language],query=document.getElementById('q').value.toLowerCase().trim(),list=data.filter(x=>(filter==='all'||x.kind===filter)&&(!query||Object.values(x).join(' ').toLowerCase().includes(query)));
-document.documentElement.lang=language;document.documentElement.dir=language==='ar'?'rtl':'ltr';
-[['headline',w.h],['subtitle',w.s],['all',w.a],['jobs',w.j],['services',w.v],['latest',w.l],['demo',w.d],['empty',w.e],['foot',w.f],['lang',w.switch]].forEach(([id,val])=>document.getElementById(id).textContent=val);
-document.getElementById('q').placeholder=w.p;document.getElementById('search').textContent=w.b;
-document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.kind===filter));
-document.getElementById('cards').innerHTML=list.map(x=>'<article class="card"><span class="tag">'+(x.kind==='job'?w.job:w.service)+' · '+x.cat+'</span><h3>'+x.title+'</h3><div class="meta">'+w.place+': '+x.place+'<br>'+x.detail+'</div><div class="price">'+x.price+'</div><button class="outline" type="button">'+w.contact+'</button></article>').join('');
-document.getElementById('empty').style.display=list.length?'none':'block'}
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.kind;draw()}));
-document.getElementById('lang').onclick=()=>{language=language==='ar'?'fr':'ar';draw()};
-document.getElementById('search').onclick=draw;document.getElementById('q').oninput=draw;draw();
+<div class="head"><h2 id="latest">أحدث الإعلانات</h2><button class="secondary" id="refreshBtn" type="button">تحديث</button></div>
+<section class="cards" id="cards" aria-live="polite"></section><div class="empty" id="empty">لا توجد إعلانات حالياً.</div>
+</main><footer id="foot">شغلني — منصة تجمع الباحثين عن العمل وأصحاب الخدمات والزبائن.</footer>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.89.0';
+const SUPABASE_URL='https://ppksjhqkvmrzqvbbwbaq.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_pjxMT4OH-Ji61cmh0QWyjA_UQ7ohTNu';
+const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let language='ar',filter='all',postKind='job',currentUser=null,allRows=[];
+const $=id=>document.getElementById(id);
+const t={
+ar:{h:'فرص العمل والخدمات في مكان واحد',s:'ابحث عن عمل، اعرض مهارتك، أو اعثر على شخص يساعدك.',auth:'الدخول أو إنشاء حساب',name:'الاسم الكامل',email:'البريد الإلكتروني',pass:'كلمة المرور',signup:'إنشاء حساب',login:'تسجيل الدخول',logout:'خروج',authHint:'أنشئ حساباً أو سجّل الدخول لنشر إعلان.',publish:'أضف إعلاناً جديداً',job:'وظيفة',service:'خدمة',jobBtn:'نشر وظيفة',serviceBtn:'نشر خدمة',title:'عنوان الإعلان',cat:'التصنيف',desc:'اكتب وصفاً واضحاً للإعلان',wilaya:'الولاية',city:'البلدية',min:'السعر / الراتب من',max:'إلى',send:'نشر الإعلان',search:'ابحث عن وظيفة أو خدمة أو مهنة...',searchBtn:'بحث',all:'الكل',jobs:'وظائف',services:'خدمات',latest:'أحدث الإعلانات',refresh:'تحديث',empty:'لا توجد إعلانات مطابقة حالياً.',location:'الموقع',salary:'الراتب / السعر',contact:'تواصل عبر صاحب الإعلان بعد تسجيل الدخول',ok:'تم نشر الإعلان بنجاح.',need:'سجّل الدخول أولاً.',switch:'Français',footer:'شغلني — منصة تجمع الباحثين عن العمل وأصحاب الخدمات والزبائن.',loading:'جارٍ التحميل...',bad:'تعذر تنفيذ العملية: ',signupOk:'تم إنشاء الحساب. إذا طُلب تأكيد البريد، افتح رسالة التأكيد ثم سجّل الدخول.',loginOk:'تم تسجيل الدخول.',noName:'اكتب اسمك الكامل لإنشاء الحساب.',noPosts:'لا توجد إعلانات بعد. كن أول من ينشر!'},
+fr:{h:'Emploi et services au même endroit',s:'Trouvez un emploi, proposez vos compétences ou trouvez un professionnel.',auth:'Connexion ou inscription',name:'Nom complet',email:'E-mail',pass:'Mot de passe',signup:'Créer un compte',login:'Connexion',logout:'Déconnexion',authHint:'Connectez-vous pour publier une annonce.',publish:'Ajouter une annonce',job:'Emploi',service:'Service',jobBtn:'Publier un emploi',serviceBtn:'Publier un service',title:'Titre',cat:'Catégorie',desc:'Décrivez votre annonce',wilaya:'Wilaya',city:'Commune',min:'Prix / salaire min.',max:'Max.',send:'Publier',search:'Rechercher un emploi ou un service...',searchBtn:'Rechercher',all:'Tout',jobs:'Emplois',services:'Services',latest:'Dernières annonces',refresh:'Actualiser',empty:'Aucune annonce correspondante.',location:'Lieu',salary:'Salaire / prix',contact:'Contact disponible après connexion',ok:'Annonce publiée.',need:'Veuillez vous connecter.',switch:'العربية',footer:'SHOGHLI — Plateforme pour l’emploi et les services.',loading:'Chargement...',bad:'Erreur : ',signupOk:'Compte créé. Confirmez votre e-mail si demandé, puis connectez-vous.',loginOk:'Connexion réussie.',noName:'Saisissez votre nom complet.',noPosts:'Aucune annonce. Soyez le premier !'}
+};
+function setLanguage(){const w=t[language];document.documentElement.lang=language;document.documentElement.dir=language==='ar'?'rtl':'ltr';
+$('headline').textContent=w.h;$('subtitle').textContent=w.s;$('authTitle').textContent=w.auth;$('fullName').placeholder=w.name;$('email').placeholder=w.email;$('password').placeholder=w.pass;$('signupBtn').textContent=w.signup;$('loginBtn').textContent=w.login;$('logoutBtn').textContent=w.logout;$('authStatus').textContent=w.authHint;$('publishTitle').textContent=w.publish;$('publishJob').textContent=w.jobBtn;$('publishService').textContent=w.serviceBtn;$('postTitle').placeholder=w.title;$('category').placeholder=w.cat;$('description').placeholder=w.desc;$('wilaya').placeholder=w.wilaya;$('city').placeholder=w.city;$('minPrice').placeholder=w.min;$('maxPrice').placeholder=w.max;$('publishBtn').textContent=w.send;$('q').placeholder=w.search;$('searchBtn').textContent=w.searchBtn;$('all').textContent=w.all;$('jobs').textContent=w.jobs;$('services').textContent=w.services;$('latest').textContent=w.latest;$('refreshBtn').textContent=w.refresh;$('empty').textContent=w.empty;$('foot').textContent=w.footer;$('langBtn').textContent=w.switch;
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function money(a,b){if(a==null&&b==null)return language==='ar'?'حسب الاتفاق':'À convenir';if(a!=null&&b!=null)return a+' - '+b+' DZD';return (a??b)+' DZD';}
+function draw(){const w=t[language],q=$('q').value.trim().toLowerCase();const rows=allRows.filter(x=>(filter==='all'||x.kind===filter)&&(!q||[x.title,x.description,x.category,x.wilaya,x.city].join(' ').toLowerCase().includes(q)));
+$('cards').innerHTML=rows.map(x=>'<article class="card"><span class="tag">'+(x.kind==='job'?w.job:w.service)+' · '+esc(x.category)+'</span><h3>'+esc(x.title)+'</h3><div class="meta">'+w.location+': '+esc(x.wilaya)+(x.city?' · '+esc(x.city):'')+'<br>'+esc(x.description)+'</div><div class="price">'+w.salary+': '+esc(x.priceText)+'</div></article>').join('');
+$('empty').style.display=rows.length?'none':'block';if(!allRows.length)$('empty').textContent=w.noPosts;}
+async function loadListings(){ $('empty').textContent=t[language].loading;
+const [jobsRes,servicesRes]=await Promise.all([
+supabase.from('jobs').select('id,title,description,category,salary_min,salary_max,wilaya,city,created_at').eq('status','active').order('created_at',{ascending:false}).limit(100),
+supabase.from('service_listings').select('id,title,description,category,price_min,price_max,wilaya,city,created_at').eq('status','active').order('created_at',{ascending:false}).limit(100)
+]);
+if(jobsRes.error||servicesRes.error){$('empty').textContent=t[language].bad+(jobsRes.error?.message||servicesRes.error?.message);$('empty').style.display='block';return;}
+allRows=[...(jobsRes.data||[]).map(x=>({...x,kind:'job',priceText:money(x.salary_min,x.salary_max)})),...(servicesRes.data||[]).map(x=>({...x,kind:'service',priceText:money(x.price_min,x.price_max)}))].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));draw();}
+async function syncUser(user){currentUser=user||null;$('authPanel').classList.toggle('hidden',!!currentUser);$('publishPanel').classList.toggle('hidden',!currentUser);$('userLabel').textContent=currentUser?(currentUser.email||''):'';if(currentUser){const {data:profile}=await supabase.from('profiles').select('id').eq('id',currentUser.id).maybeSingle();if(!profile){await supabase.from('profiles').insert({id:currentUser.id,full_name:currentUser.email?.split('@')[0]||'User',preferred_language:language,account_type:'job_seeker'});}}}
+async function signUp(){const fullName=$('fullName').value.trim(),email=$('email').value.trim(),password=$('password').value;if(!fullName){$('authStatus').textContent=t[language].noName;return;}if(password.length<6){$('authStatus').textContent=language==='ar'?'كلمة المرور يجب أن تكون 6 أحرف على الأقل.':'Le mot de passe doit contenir au moins 6 caractères.';return;}
+$('authStatus').textContent=t[language].loading;const {data,error}=await supabase.auth.signUp({email,password});if(error){$('authStatus').textContent=t[language].bad+error.message;return;}
+if(data.user&&data.session){const {error:profileError}=await supabase.from('profiles').upsert({id:data.user.id,full_name:fullName,account_type:$('accountType').value,preferred_language:language});if(profileError){$('authStatus').textContent=t[language].bad+profileError.message;return;}await syncUser(data.user);$('authStatus').textContent=t[language].signupOk;}
+else $('authStatus').textContent=t[language].signupOk;}
+async function signIn(){ $('authStatus').textContent=t[language].loading;const {data,error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){$('authStatus').textContent=t[language].bad+error.message;return;}await syncUser(data.user);$('authStatus').textContent=t[language].loginOk;}
+async function publish(e){e.preventDefault();if(!currentUser){$('publishStatus').textContent=t[language].need;return;}
+const title=$('postTitle').value.trim(),description=$('description').value.trim(),category=$('category').value.trim(),wilaya=$('wilaya').value.trim(),city=$('city').value.trim()||null,min=$('minPrice').value===''?null:Number($('minPrice').value),max=$('maxPrice').value===''?null:Number($('maxPrice').value);
+if(min!==null&&max!==null&&max<min){$('publishStatus').textContent=language==='ar'?'السعر الأعلى يجب ألا يقل عن السعر الأدنى.':'Le maximum doit être supérieur au minimum.';return;}
+$('publishStatus').textContent=t[language].loading;let result;
+if(postKind==='job')result=await supabase.from('jobs').insert({owner_id:currentUser.id,title,description,category,employment_type:$('employment').value,salary_min:min,salary_max:max,currency:'DZD',wilaya,city,status:'active'});
+else result=await supabase.from('service_listings').insert({provider_id:currentUser.id,title,description,category,price_min:min,price_max:max,currency:'DZD',wilaya,city,status:'active'});
+if(result.error){$('publishStatus').textContent=t[language].bad+result.error.message;return;}
+$('publishStatus').textContent=t[language].ok;$('publishForm').reset();await loadListings();}
+$('signupBtn').onclick=signUp;$('loginBtn').onclick=signIn;$('logoutBtn').onclick=async()=>{await supabase.auth.signOut();};
+$('publishForm').onsubmit=publish;$('publishJob').onclick=()=>{postKind='job';$('employmentWrap').classList.remove('hidden');$('publishJob').classList.add('active');$('publishService').classList.remove('active');};
+$('publishService').onclick=()=>{postKind='service';$('employmentWrap').classList.add('hidden');$('publishService').classList.add('active');$('publishJob').classList.remove('active');};
+$('langBtn').onclick=()=>{language=language==='ar'?'fr':'ar';setLanguage();draw();};
+document.querySelectorAll('.tabs .tab').forEach(b=>b.onclick=()=>{filter=b.dataset.kind;document.querySelectorAll('.tabs .tab').forEach(x=>x.classList.toggle('active',x===b));draw();});
+$('searchBtn').onclick=draw;$('q').oninput=draw;$('refreshBtn').onclick=loadListings;
+supabase.auth.onAuthStateChange((_event,session)=>{syncUser(session?.user||null);});
+const {data:{session}}=await supabase.auth.getSession();await syncUser(session?.user||null);setLanguage();await loadListings();
 </script></body></html>
