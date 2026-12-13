@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08785b">
+<title>شغلني | SHOGHLI</title>
+<style>
+:root{--g:#08785b;--d:#075541;--gold:#d6ad55;--bg:#f6f8f5;--ink:#17231e;--muted:#6b7771;--line:#e5ebe6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Arial,sans-serif}
+header{background:linear-gradient(135deg,var(--d),var(--g));color:white;padding:20px max(18px,calc((100% - 1000px)/2)) 28px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:25px;font-weight:800}.brand span{color:#f2d58d}
+button,input{font:inherit}.lang{border:1px solid #ffffff70;background:#ffffff18;color:white;border-radius:12px;padding:8px 12px}
+.hero{padding:25px 0 10px}.hero h1{font-size:clamp(25px,5vw,38px);margin:0 0 8px}.hero p{margin:0;color:#e1eee8}
+main{max-width:1000px;margin:auto;padding:18px}.search{display:grid;grid-template-columns:1fr auto;gap:9px;background:white;padding:10px;border:1px solid var(--line);border-radius:17px}
+input{min-width:0;border:1px solid var(--line);border-radius:11px;padding:12px;width:100%}.primary{background:var(--g);color:white;border:0;border-radius:11px;padding:12px 18px;font-weight:700}
+.tabs{display:flex;gap:8px;overflow:auto;padding:17px 0 8px}.tab{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:30px;padding:9px 16px}.tab.active{background:#e2f2eb;border-color:#9bcbb7;color:var(--d);font-weight:700}
+.head{display:flex;justify-content:space-between;align-items:center;margin:14px 0}.head h2{font-size:20px;margin:0}.hint,.meta{color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px}.tag{display:inline-block;background:#e8f4ee;color:var(--d);border-radius:20px;padding:5px 10px;font-size:12px}.card h3{margin:11px 0 7px;font-size:18px}.meta{line-height:1.8}.price{color:var(--g);font-weight:800;margin:12px 0}.outline{background:white;border:1px solid #b9d5c8;color:var(--d);border-radius:10px;padding:9px 13px}
+.empty{display:none;color:var(--muted);padding:25px;text-align:center;background:white;border:1px dashed var(--line);border-radius:14px}footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 15px}
+@media(max-width:520px){.search{grid-template-columns:1fr}.hero{padding-top:20px}}
+</style></head>
+<body>
+<header><div class="top"><div class="brand">شغلني <span>SHOGHLI</span></div><button class="lang" id="lang">Français</button></div>
+<div class="hero"><h1 id="headline">فرص العمل والخدمات في مكان واحد</h1><p id="subtitle">ابحث عن عمل، اعرض مهارتك، أو اعثر على شخص يساعدك.</p></div></header>
+<main><div class="search"><input id="q" type="search" placeholder="ابحث عن وظيفة أو خدمة أو مهنة..."><button class="primary" id="search">بحث</button></div>
+<div class="tabs"><button class="tab active" data-kind="all" id="all">الكل</button><button class="tab" data-kind="job" id="jobs">وظائف</button><button class="tab" data-kind="service" id="services">خدمات</button></div>
+<div class="head"><h2 id="latest">أحدث الفرص</h2><span class="hint" id="demo">عرض تجريبي</span></div><section class="cards" id="cards"></section><div class="empty" id="empty">لا توجد نتائج مطابقة. جرّب كلمة أخرى.</div></main>
+<footer id="foot">شغلني — منصة تجمع الباحثين عن العمل وأصحاب الخدمات والزبائن.</footer>
+<script>
+const data=[
+{kind:'job',title:'عامل في محل تجاري',cat:'تجارة',place:'المسيلة',detail:'دوام كامل · خبرة بسيطة مرحب بها',price:'حسب الاتفاق'},
+{kind:'job',title:'مساعد إداري',cat:'إدارة',place:'الجزائر العاصمة',detail:'دوام جزئي · أساسيات الحاسوب',price:'راتب شهري'},
+{kind:'service',title:'كهربائي منازل',cat:'كهرباء',place:'سطيف',detail:'تركيب وصيانة الأعطال المنزلية',price:'ابتداءً من 2,000 دج'},
+{kind:'service',title:'سباك وتصليح تسربات',cat:'سباكة',place:'برج بوعريريج',detail:'خدمة للمنازل والمحلات',price:'حسب نوع العمل'}];
+const words={ar:{h:'فرص العمل والخدمات في مكان واحد',s:'ابحث عن عمل، اعرض مهارتك، أو اعثر على شخص يساعدك.',p:'ابحث عن وظيفة أو خدمة أو مهنة...',b:'بحث',a:'الكل',j:'وظائف',v:'خدمات',l:'أحدث الفرص',d:'عرض تجريبي',e:'لا توجد نتائج مطابقة. جرّب كلمة أخرى.',f:'شغلني — منصة تجمع الباحثين عن العمل وأصحاب الخدمات والزبائن.',job:'وظيفة',service:'خدمة',place:'الموقع',contact:'التفاصيل قريباً',switch:'Français'},fr:{h:'Emploi et services au même endroit',s:'Trouvez un emploi ou proposez vos compétences.',p:'Rechercher un emploi ou un service...',b:'Rechercher',a:'Tout',j:'Emplois',v:'Services',l:'Dernières annonces',d:'Démo',e:'Aucun résultat.',f:'SHOGHLI — Plateforme pour l’emploi et les services.',job:'Emploi',service:'Service',place:'Lieu',contact:'Bientôt disponible',switch:'العربية'}};
+let language='ar',filter='all';
+function draw(){let w=words[language],query=document.getElementById('q').value.toLowerCase().trim(),list=data.filter(x=>(filter==='all'||x.kind===filter)&&(!query||Object.values(x).join(' ').toLowerCase().includes(query)));
+document.documentElement.lang=language;document.documentElement.dir=language==='ar'?'rtl':'ltr';
+[['headline',w.h],['subtitle',w.s],['all',w.a],['jobs',w.j],['services',w.v],['latest',w.l],['demo',w.d],['empty',w.e],['foot',w.f],['lang',w.switch]].forEach(([id,val])=>document.getElementById(id).textContent=val);
+document.getElementById('q').placeholder=w.p;document.getElementById('search').textContent=w.b;
+document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.kind===filter));
+document.getElementById('cards').innerHTML=list.map(x=>'<article class="card"><span class="tag">'+(x.kind==='job'?w.job:w.service)+' · '+x.cat+'</span><h3>'+x.title+'</h3><div class="meta">'+w.place+': '+x.place+'<br>'+x.detail+'</div><div class="price">'+x.price+'</div><button class="outline" type="button">'+w.contact+'</button></article>').join('');
+document.getElementById('empty').style.display=list.length?'none':'block'}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.kind;draw()}));
+document.getElementById('lang').onclick=()=>{language=language==='ar'?'fr':'ar';draw()};
+document.getElementById('search').onclick=draw;document.getElementById('q').oninput=draw;draw();
+</script></body></html>
